@@ -1,69 +1,111 @@
-# Hero Background Image Guide
+# Hero Background Image & Video Guide
 
-## Current Background Image
-The hero section is now using a beautiful worship/church background image from Unsplash.
+## New Feature: Video + Image Carousel
+The hero section now supports a rotating carousel of videos and images that switch every 7 seconds!
 
-## How to Change the Background Image
+## How to Add Your Video and Images
 
-### Option 1: Use a Different Free Image (Easiest)
-Edit `css/style.css` and look for the `.hero` rule (around line 222). Change the image URL:
+### Step 1: Add Your Files
+1. **Video**: Place your video file in the `videos/` folder
+   - Example filename: `your-video.mp4`
+   - Supported formats: MP4, WebM, Ogg
+   - Recommended duration: 3-10 seconds (loops continuously)
+   - Recommended size: 1920x1080px
 
-```css
-.hero {
-    background: linear-gradient(135deg, rgba(30, 58, 95, 0.75) 0%, rgba(42, 90, 143, 0.75) 100%),
-                url('YOUR_IMAGE_URL_HERE') center/cover no-repeat;
-    /* rest of styles... */
-}
+2. **Images**: Place your images in the `images/` folder
+   - Example filenames: `hero1.jpg`, `hero2.jpg`, `hero3.jpg`
+   - Supported formats: JPG, PNG, WebP
+   - Recommended size: 1920x1080px
+
+### Step 2: Update the Carousel List
+Edit `js/hero-carousel.js` and find this section (around line 11):
+
+```javascript
+const heroMedia = [
+    { type: 'video', src: 'videos/your-video.mp4' },
+    { type: 'image', src: 'images/hero1.jpg' },
+    { type: 'image', src: 'images/hero2.jpg' },
+    { type: 'image', src: 'images/hero3.jpg' }
+];
 ```
 
-### Recommended Free Image Sources:
-- **Unsplash**: https://unsplash.com (search "church", "worship", "congregation")
-- **Pexels**: https://pexels.com (search "church" or "people worshiping")
-- **Pixabay**: https://pixabay.com (search "worship" or "church")
-
-### Popular Church/Worship Images:
-1. **Worship Service**: https://images.unsplash.com/photo-1529737331897-d3c0f4e62f23?w=1200&h=600&fit=crop
-2. **Congregation**: https://images.unsplash.com/photo-1506435773649-6f3db1b912de?w=1200&h=600&fit=crop
-3. **Praise & Worship**: https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=1200&h=600&fit=crop
-4. **Hands Raised**: https://images.unsplash.com/photo-1490149494822-8dd511c5a7b6?w=1200&h=600&fit=crop
-5. **Church Interior**: https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=600&fit=crop
-
-### Option 2: Upload Your Own Image
-1. Save your image to the `images/` folder
-2. Name it something like `hero-bg.jpg`
-3. Update the CSS:
-```css
-background: linear-gradient(135deg, rgba(30, 58, 95, 0.75) 0%, rgba(42, 90, 143, 0.75) 100%),
-            url('../images/hero-bg.jpg') center/cover no-repeat;
+**Replace with your actual filenames:**
+```javascript
+const heroMedia = [
+    { type: 'video', src: 'videos/worship-video.mp4' },
+    { type: 'image', src: 'images/worship.jpg' },
+    { type: 'image', src: 'images/congregation.jpg' },
+    { type: 'image', src: 'images/prayer.jpg' }
+];
 ```
 
-### Option 3: Use a Local Image Path
-If hosting locally with your own images:
-```css
-background: linear-gradient(135deg, rgba(30, 58, 95, 0.75) 0%, rgba(42, 90, 143, 0.75) 100%),
-            url('./images/your-image.jpg') center/cover no-repeat;
+### Step 3: Update HTML Image Tags (Optional)
+If you want specific initial images, edit `index.html` hero section (around line 41):
+
+```html
+<img class="hero-img hero-img-active" src="images/hero1.jpg" alt="Background 1">
+<img class="hero-img" src="images/hero2.jpg" alt="Background 2">
+<img class="hero-img" src="images/hero3.jpg" alt="Background 3">
 ```
 
-## Understanding the CSS:
-- **`linear-gradient(...)`** - Creates a dark overlay so text is readable
-- **`rgba(30, 58, 95, 0.75)`** - Dark blue color with 75% opacity
-- **`url(...)`** - The background image
-- **`center/cover`** - Centers the image and covers the entire area
-- **`no-repeat`** - Prevents image tiling
+## Customize Rotation Speed
+To change the rotation interval from 7 seconds to something else:
 
-## Tips for Best Results:
-✅ Use images with high resolution (at least 1200x600px)
-✅ Prefer images with darker areas (easier to read white text)
-✅ Church/worship themed images work best
-✅ Avoid busy patterns that distract from text
-✅ Test on mobile devices - images should still look good
+1. Open `js/hero-carousel.js`
+2. Find line 7: `const ROTATION_INTERVAL = 7000;` (7000 milliseconds = 7 seconds)
+3. Change to your desired interval:
+   - 5 seconds: `5000`
+   - 10 seconds: `10000`
+   - 15 seconds: `15000`
 
-## Testing
-After changing the image URL:
-1. Save the CSS file
-2. Refresh your browser (Ctrl+Shift+R for hard refresh)
-3. Check on mobile devices too!
+## Adding or Removing Media
+To add more items to the carousel, add more entries to the `heroMedia` array:
+
+```javascript
+const heroMedia = [
+    { type: 'video', src: 'videos/worship-video.mp4' },
+    { type: 'image', src: 'images/worship.jpg' },
+    { type: 'image', src: 'images/congregation.jpg' },
+    { type: 'image', src: 'images/prayer.jpg' },
+    { type: 'image', src: 'images/baptism.jpg' },     // New image
+    { type: 'video', src: 'videos/testimony.mp4' }    // New video
+];
+```
+
+## Tips for Best Results
+✅ Use high-quality video/images (1920x1080px minimum)
+✅ Keep video file sizes small (under 5MB) for fast loading
+✅ Use videos with worship, congregation, or sermon content
+✅ Ensure text remains readable with the dark overlay
+✅ Test on mobile devices - videos should still display properly
+✅ Use consistent aspect ratios (16:9 is recommended)
+
+## How It Works
+The carousel automatically rotates through your media list every 7 seconds with smooth fade transitions. If a video fails to play, it automatically falls back to images.
+
+## Current Setup Files
+- **HTML**: `index.html` (lines 35-51)
+- **CSS**: `css/style.css` (lines 222-310)
+- **JavaScript**: `js/hero-carousel.js` (handles rotation logic)
+
+## Troubleshooting
+
+**Video not playing?**
+- Ensure video format is supported (MP4 works best)
+- Check file path is correct in hero-carousel.js
+- Check browser console (F12) for error messages
+
+**Images not showing?**
+- Verify image file names match exactly in the array
+- Check images exist in the `images/` folder
+- Clear browser cache (Ctrl+Shift+R)
+
+**Carousel not rotating?**
+- Check browser console for JavaScript errors
+- Verify hero-carousel.js is loaded in index.html
+- Make sure files are in correct folders
 
 ---
 
-**Current Image**: Unsplash - Worship Hands (High quality, perfect for ministry)
+**Last Updated**: February 2026
+

@@ -34,6 +34,22 @@
 
     <!-- Hero Section -->
     <section class="hero">
+        <!-- Video Background -->
+        <video class="hero-video" id="hero-video" autoplay muted loop>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Image Backgrounds (rotate through these) -->
+        <div class="hero-background">
+            <img class="hero-img hero-img-active" src="pic1.jpg" alt="Background 1">
+            <img class="hero-img" src="pic4.jpg" alt="Background 2">
+            <img class="hero-img" src="pic5.jpg" alt="Background 3">
+        </div>
+        
+        <!-- Dark Overlay for Text Readability -->
+        <div class="hero-overlay"></div>
+        
+        <!-- Hero Content -->
         <div class="hero-content">
             <h1>Welcome to 3Town Assemblies of God</h1>
             <p class="subtitle">Rich Temple - A Place of Faith, Hope & Divine Blessings</p>
@@ -70,6 +86,52 @@
             <div class="stat-box">
                 <div class="stat-number">24/7</div>
                 <div class="stat-label">Prayer Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Church Gallery</h2>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Add your images here - replace src path and update title -->
+                <div class="gallery-item">
+                    <img src="pic1.jpg" alt="Image 1">
+                    <div class="gallery-overlay">
+                        <h3>Image 1</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="pic2.jpg" alt="Image 2">
+                    <div class="gallery-overlay">
+                        <h3>Image 2</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="pic3.jpg" alt="Image 3">
+                    <div class="gallery-overlay">
+                        <h3>Image 3</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="pic4.jpg" alt="Image 4">
+                    <div class="gallery-overlay">
+                        <h3>Image 4</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="pic5.jpg" alt="Image 5">
+                    <div class="gallery-overlay">
+                        <h3>Image 5</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="pic6.jpg" alt="Image 6">
+                    <div class="gallery-overlay">
+                        <h3>Image 6</h3>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -165,5 +227,6 @@
 
     <script src="js/config.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/hero-carousel.js"></script>
 </body>
 </html>

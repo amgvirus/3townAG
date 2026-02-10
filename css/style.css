@@ -8,10 +8,10 @@
 :root {
     --primary-color: #d4a574;
     --primary-dark: #b8915f;
-    --secondary-color: #1e3a5f;
+    --secondary-color: #5a4c0ea2;
     --success-color: #27ae60;
     --danger-color: #e74c3c;
-    --warning-color: #f39c12;
+    --warning-color: #eea32b;
     --light-bg: #f8f9fa;
     --dark-bg: #1a1a1a;
     --text-dark: #333;
@@ -120,7 +120,7 @@ body {
 
 /* ===== NAVBAR ===== */
 .navbar {
-    background-color: #fff;
+    background-color: #a77305;
     border-bottom: 2px solid var(--primary-color);
     position: sticky;
     top: 0;
@@ -220,8 +220,6 @@ body {
 
 /* ===== HERO SECTION ===== */
 .hero {
-    background: linear-gradient(135deg, rgba(30, 58, 95, 0.75) 0%, rgba(42, 90, 143, 0.75) 100%),
-                url('https://images.unsplash.com/photo-1529737331897-d3c0f4e62f23?w=1200&h=600&fit=crop') center/cover no-repeat;
     color: #fff;
     padding: 100px 20px;
     text-align: center;
@@ -233,6 +231,59 @@ body {
     justify-content: center;
 }
 
+/* Video Background */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.hero-video.active {
+    opacity: 1;
+}
+
+/* Image Backgrounds */
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.hero-img.hero-img-active {
+    opacity: 1;
+}
+
+/* Dark Overlay */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(30, 58, 95, 0.75) 0%, rgba(42, 90, 143, 0.75) 100%);
+    z-index: 1;
+}
+
 .hero::before {
     content: '';
     position: absolute;
@@ -241,7 +292,8 @@ body {
     right: 0;
     bottom: 0;
     background: rgba(0, 0, 0, 0.3);
-    opacity: 1;
+    opacity: 0;
+    z-index: 0;
 }
 
 .hero-content {
@@ -447,6 +499,66 @@ body {
     opacity: 0.9;
 }
 
+/* ===== GALLERY SECTION ===== */
+.gallery {
+    padding: 80px 20px;
+    background-color: #fff;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 300px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.8) 0%, rgba(42, 90, 143, 0.8) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-overlay h3 {
+    color: #fff;
+    font-size: 1.8rem;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
 /* ===== ABOUT SECTION ===== */
 .about {
     padding: 80px 20px;
@@ -569,7 +681,7 @@ body {
 /* ===== FOOTER ===== */
 .footer {
     background-color: var(--secondary-color);
-    color: #fff;
+    color: #f1a10c;
     padding: 50px 20px 20px;
     margin-top: 80px;
 }
@@ -638,7 +750,7 @@ body {
 
 /* ===== PAGE HEADER ===== */
 .page-header {
-    background: linear-gradient(135deg, var(--secondary-color) 0%, #2a5a8f 100%);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #dba40d 100%);
     color: #fff;
     padding: 60px 20px;
     text-align: center;
@@ -1175,6 +1287,15 @@ body {
         gap: 20px;
     }
 
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .gallery-item {
+        height: 250px;
+    }
+
     .about-content {
         grid-template-columns: 1fr;
         gap: 30px;
@@ -1244,6 +1365,19 @@ body {
 
     .featured-grid {
         grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .gallery-item {
+        height: 220px;
+    }
+
+    .gallery-overlay h3 {
+        font-size: 1.3rem;
     }
 
     .stats .container {
