@@ -243,6 +243,13 @@ async function addPost(post) {
 
 // Delete sermon
 async function deleteSermon(id) {
+    // Check if in demo mode
+    if (localStorage.getItem('demo_mode') === 'true') {
+        // In demo mode, we don't actually delete anything
+        // Just return success (demo sermons are hardcoded)
+        return true;
+    }
+    
     if (!supabaseClient) return false;
     
     try {
@@ -261,6 +268,20 @@ async function deleteSermon(id) {
 
 // Delete post
 async function deletePost(id) {
+    // Check if in demo mode
+    if (localStorage.getItem('demo_mode') === 'true') {
+        // Delete from localStorage
+        try {
+            let posts = JSON.parse(localStorage.getItem('demo_posts') || '[]');
+            posts = posts.filter(p => p.id !== id);
+            localStorage.setItem('demo_posts', JSON.stringify(posts));
+            return true;
+        } catch (error) {
+            console.error('Error deleting post from localStorage:', error);
+            return false;
+        }
+    }
+    
     if (!supabaseClient) return false;
     
     try {
@@ -379,6 +400,22 @@ function getDemoPosts(limit = 10, page = 1) {
         }
     ];
     
-    return { data: demoPosts, error: null };
+    // Get user-created posts from localStorage
+    try {
+        const savedPosts = JSON.parse(localStorage.getItem('demo_posts') || '[]');
+        const allPosts = [...demoPosts, ...savedPosts];
+        
+        // Sort by date (newest first)
+        allPosts.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        
+        // Apply pagination
+        const offset = (page - 1) * limit;
+        const paginatedPosts = allPosts.slice(offset, offset + limit);
+        
+        return { data: paginatedPosts, error: null };
+    } catch (error) {
+        console.error('Error getting demo posts:', error);
+        return { data: demoPosts, error: null };
+    }
 }
 
