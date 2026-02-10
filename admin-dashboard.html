@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - 3Town Assemblies of God</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="admin-dashboard">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-mini">
+                <i class="fas fa-church"></i>
+            </div>
+            <button class="toggle-sidebar" id="toggle-sidebar">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#sermons" class="nav-link" data-section="sermons">
+                        <i class="fas fa-video"></i>
+                        <span>Sermons</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#posts" class="nav-link" data-section="posts">
+                        <i class="fas fa-image"></i>
+                        <span>Posts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#live" class="nav-link" data-section="live">
+                        <i class="fas fa-broadcast-tower"></i>
+                        <span>Go Live</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#settings" class="nav-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logout-btn" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="top-bar-content">
+                <div class="user-profile">
+                    <span id="user-name">Pastor Emmanuel</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon videos">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-video-count">0</div>
+                        <div class="stat-label">Video Sermons</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon audio">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-audio-count">0</div>
+                        <div class="stat-label">Audio Sermons</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon posts">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-posts-count">0</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon live">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="live-status-indicator">Offline</div>
+                        <div class="stat-label">Live Status</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div id="activity-list" class="activity-list">
+                    <p class="empty-message">No recent activity</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sermons Section -->
+        <section id="sermons" class="section">
+            <div class="section-header">
+                <h1>Manage Sermons</h1>
+                <button class="btn btn-primary" id="btn-add-sermon">
+                    <i class="fas fa-plus"></i> Add New Sermon
+                </button>
+            </div>
+
+            <!-- Add Sermon Form -->
+            <form id="sermon-form" class="admin-form" style="display: none;">
+                <div class="form-section">
+                    <h3>Sermon Details</h3>
+
+                    <div class="form-group">
+                        <label for="sermon-title">Sermon Title *</label>
+                        <input type="text" id="sermon-title" placeholder="e.g., The Power of Faith" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sermon-description">Description</label>
+                        <textarea id="sermon-description" placeholder="Brief description of the sermon" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sermon-date">Date *</label>
+                            <input type="date" id="sermon-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sermon-speaker">Speaker</label>
+                            <input type="text" id="sermon-speaker" placeholder="e.g., Pastor Emmanuel Wealth">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sermon-category">Type *</label>
+                        <select id="sermon-category" required>
+                            <option value="">Select Type</option>
+                            <option value="video">Video</option>
+                            <option value="audio">Audio</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sermon-file">Upload File *</label>
+                        <div class="file-upload-box">
+                            <input type="file" id="sermon-file" accept="video/*,audio/*" required>
+                            <div class="file-upload-info">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <small>Video: MP4, WebM | Audio: MP3, WAV</small>
+                            </div>
+                        </div>
+                        <div id="file-progress" class="progress-bar" style="display: none;">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Sermon</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-sermon">Cancel</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Sermons List -->
+            <div class="sermons-list" id="sermons-list">
+                <p class="loading-message">Loading sermons...</p>
+            </div>
+        </section>
+
+        <!-- Posts Section -->
+        <section id="posts" class="section">
+            <div class="section-header">
+                <h1>Manage Posts</h1>
+                <button class="btn btn-primary" id="btn-add-post">
+                    <i class="fas fa-plus"></i> Create Post
+                </button>
+            </div>
+
+            <!-- Add Post Form -->
+            <form id="post-form" class="admin-form" style="display: none;">
+                <div class="form-section">
+                    <h3>Create Update</h3>
+
+                    <div class="form-group">
+                        <label for="post-title">Title *</label>
+                        <input type="text" id="post-title" placeholder="Post title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-content">Content *</label>
+                        <textarea id="post-content" placeholder="Write your post here..." rows="6" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-image">Upload Image</label>
+                        <div class="file-upload-box">
+                            <input type="file" id="post-image" accept="image/*">
+                            <div class="file-upload-info">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <small>Supported: JPG, PNG, GIF</small>
+                            </div>
+                        </div>
+                        <div id="post-progress" class="progress-bar" style="display: none;">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Publish Post</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-post">Cancel</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Posts List -->
+            <div class="posts-list" id="posts-list">
+                <p class="loading-message">Loading posts...</p>
+            </div>
+        </section>
+
+        <!-- Live Section -->
+        <section id="live" class="section">
+            <div class="section-header">
+                <h1>Go Live</h1>
+            </div>
+
+            <div class="live-control-box">
+                <div class="live-status-display">
+                    <div class="status-indicator" id="live-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Offline</span>
+                    </div>
+                </div>
+
+                <form id="live-form" class="live-form">
+                    <div class="form-group">
+                        <label for="live-title">Stream Title *</label>
+                        <input type="text" id="live-title" placeholder="e.g., Sunday Service" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="live-description">Description</label>
+                        <textarea id="live-description" placeholder="Tell viewers what to expect..." rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stream-url">Stream URL</label>
+                        <input type="text" id="stream-url" placeholder="YouTube, Facebook, or custom RTMP URL" readonly>
+                        <small>Configure your streaming details in settings</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="btn-start-live" class="btn btn-success">
+                            <i class="fas fa-play-circle"></i> Go Live
+                        </button>
+                        <button type="button" id="btn-stop-live" class="btn btn-danger" style="display: none;">
+                            <i class="fas fa-stop-circle"></i> End Stream
+                        </button>
+                    </div>
+                </form>
+
+                <div class="live-tips">
+                    <h3>Quick Tips:</h3>
+                    <ul>
+                        <li>Test your camera and microphone before going live</li>
+                        <li>Ensure good lighting and clear audio</li>
+                        <li>Have your message title ready</li>
+                        <li>Notify members before starting the stream</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="section">
+            <div class="section-header">
+                <h1>Settings</h1>
+            </div>
+
+            <form id="settings-form" class="admin-form">
+                <div class="form-section">
+                    <h3>General Settings</h3>
+
+                    <div class="form-group">
+                        <label for="church-name">Church Name</label>
+                        <input type="text" id="church-name" value="3Town Assemblies of God">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pastor-name">Pastor Name</label>
+                        <input type="text" id="pastor-name" value="Pastor Emmanuel Wealth">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="church-email">Church Email</label>
+                        <input type="email" id="church-email" placeholder="info@3townagf.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="church-phone">Church Phone</label>
+                        <input type="tel" id="church-phone" placeholder="+1 (XXX) XXX-XXXX">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Stream Settings</h3>
+
+                    <div class="form-group">
+                        <label for="stream-platform">Streaming Platform</label>
+                        <select id="stream-platform">
+                            <option value="youtube">YouTube</option>
+                            <option value="facebook">Facebook Live</option>
+                            <option value="custom">Custom RTMP</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stream-key">Stream Key</label>
+                        <input type="password" id="stream-key" placeholder="Your streaming key (kept secure)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stream-rtmp">RTMP Server (if using custom)</label>
+                        <input type="text" id="stream-rtmp" placeholder="rtmp://server.com/live">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Messages -->
+    <div id="toast-message" class="toast-message"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

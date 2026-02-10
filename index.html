@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3Town Assemblies of God - Pastor Emmanuel Wealth Ministry</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-church"></i>
+                <span class="logo-text">3Town AG</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="sermons.html">Sermons</a></li>
+                <li><a href="live.html">Live Stream</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="admin-login.html" class="btn-admin">Admin</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to 3Town Assemblies of God</h1>
+            <p class="subtitle">Rich Temple - A Place of Faith, Hope & Divine Blessings</p>
+            <p class="tagline">Under the Anointed Leadership of Pastor Emmanuel Wealth</p>
+            <div class="hero-buttons">
+                <a href="sermons.html" class="btn btn-primary">Watch Sermons</a>
+                <a href="live.html" class="btn btn-secondary">Join Live Service</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Content -->
+    <section class="featured" id="featured-content">
+        <div class="container">
+            <h2 class="section-title">Latest Messages</h2>
+            <div class="featured-grid" id="featured-sermons">
+                <div class="loading-message">Loading sermons...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stat-box">
+                <div class="stat-number" id="stat-sermons">0</div>
+                <div class="stat-label">Sermons</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="stat-members">500+</div>
+                <div class="stat-label">Members</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="stat-years">15+</div>
+                <div class="stat-label">Years Ministry</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Prayer Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Pastor Emmanuel Wealth</h2>
+                    <p>Pastor Emmanuel Wealth is the Senior Pastor of 3Town Assemblies of God (Rich Temple). With over 15 years of dedication to spreading the Gospel and building a strong faith community, Pastor Emmanuel leads with grace, wisdom, and an unwavering commitment to God's word.</p>
+                    <p>His messages are characterized by deep biblical knowledge, practical life applications, and a genuine passion for spiritual growth. The ministry focuses on:</p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check-circle"></i> Bible-centered teachings</li>
+                        <li><i class="fas fa-check-circle"></i> Spiritual growth and discipleship</li>
+                        <li><i class="fas fa-check-circle"></i> Community outreach and service</li>
+                        <li><i class="fas fa-check-circle"></i> Building strong families in Christ</li>
+                        <li><i class="fas fa-check-circle"></i> Empowering believers for purpose</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="pastor.jpg" alt="Pastor Emmanuel Wealth" class="pastor-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-box">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Location</h3>
+                        <p>3Town Assemblies of God<br>Rich Temple<br>City, Country</p>
+                    </div>
+                    <div class="info-box">
+                        <i class="fas fa-phone"></i>
+                        <h3>Phone</h3>
+                        <p>+1 (XXX) XXX-XXXX</p>
+                    </div>
+                    <div class="info-box">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>info@3townagf.com</p>
+                    </div>
+                    <div class="info-box">
+                        <i class="fas fa-clock"></i>
+                        <h3>Service Times</h3>
+                        <p>Sunday: 8:00 AM - 12:00 PM<br>Wednesday: 6:00 PM - 8:00 PM</p>
+                    </div>
+                </div>
+                <form class="contact-form" id="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>3Town Assemblies of God</h3>
+                <p>Advancing God's Kingdom through faith, worship, and service.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sermons.html">Sermons</a></li>
+                    <li><a href="live.html">Live Stream</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 3Town Assemblies of God. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

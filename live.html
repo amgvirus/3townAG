@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Stream - 3Town Assemblies of God</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-church"></i>
+                <span class="logo-text">3Town AGF</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sermons.html">Sermons</a></li>
+                <li><a href="live.html" class="active">Live Stream</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="admin-login.html" class="btn-admin">Admin</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Live Stream</h1>
+        <p>Join us in real-time worship and teaching</p>
+    </section>
+
+    <!-- Live Stream Section -->
+    <section class="live-section">
+        <div class="container">
+            <div class="live-container">
+                <div class="live-status" id="live-status">
+                    <div class="offline-message">
+                        <i class="fas fa-wifi-slash"></i>
+                        <h2>Service Not Live</h2>
+                        <p id="next-service-time">Next service: Sunday, 8:00 AM</p>
+                    </div>
+                </div>
+                
+                <div class="live-info">
+                    <h2>Service Schedule</h2>
+                    <div class="schedule-list">
+                        <div class="schedule-item">
+                            <div class="day">Sunday</div>
+                            <div class="time">8:00 AM - 12:00 PM</div>
+                            <div class="type">Main Service</div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="day">Wednesday</div>
+                            <div class="time">6:00 PM - 8:00 PM</div>
+                            <div class="type">Prayer & Worship</div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="day">Friday</div>
+                            <div class="time">7:00 PM - 9:00 PM</div>
+                            <div class="type">Deliverance Service</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Chat Section -->
+            <div class="live-chat-section">
+                <h2>Live Chat</h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-message system-message">
+                            <p>Welcome to our live stream chat. Please be respectful and courteous.</p>
+                        </div>
+                    </div>
+                    <div class="chat-input-box">
+                        <input type="text" id="chat-input" placeholder="Type a message..." disabled>
+                        <button id="chat-send-btn" class="btn-icon" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>3Town Assemblies of God</h3>
+                <p>Advancing God's Kingdom through faith, worship, and service.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sermons.html">Sermons</a></li>
+                    <li><a href="live.html">Live Stream</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 3Town Assemblies of God. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/live.js"></script>
+</body>
+</html>
